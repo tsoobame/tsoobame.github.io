@@ -1,0 +1,103 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>Agent Smith</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/static/styles.css" rel="stylesheet" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id="
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag("js", new Date())
+      gtag("config", "", { page_path: window.location.pathname })
+    </script>
+  </head>
+  <body>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          Agent Smith
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          
+          <a href="/blog" data-section="blog">blog</a>
+          
+          <a href="/projects" data-section="projects" class="active" aria-current="page">projects</a>
+          
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      
+      
+
+
+
+<article class="post-content">
+  <h1 id="agent-smith">Agent Smith</h1>
+<p>Agent Smith is a provider-agnostic coding agent written in Go: a single binary that works with Anthropic, OpenAI, and OpenAI-compatible endpoints.</p>
+<p>The bet is that model intelligence is becoming a commodity, so the lasting value of an agent is its harness: context engineering, cost and speed control, observability, and portability.</p>
+<p>Every session is an append-only event log, and the context the model sees is a projection over it. That makes context editable and every edit reversible: see what fills the window, remove what's no longer relevant, and learn from past sessions.</p>
+<p><a href="https://github.com/tonitienda/agent-smith">Agent Smith on GitHub</a></p>
+
+</article>
+
+
+<p class="tags post-tags">
+  
+  <a href="tags/golang.html">golang</a>
+  
+  <a href="tags/ai.html">ai</a>
+  
+  <a href="tags/agents.html">agents</a>
+  
+  <a href="tags/oss.html">oss</a>
+  
+</p>
+
+
+<div class="comments">
+  
+  
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Agent Smith. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

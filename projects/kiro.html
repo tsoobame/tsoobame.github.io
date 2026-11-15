@@ -1,0 +1,107 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>Kiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/static/styles.css" rel="stylesheet" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id="
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag("js", new Date())
+      gtag("config", "", { page_path: window.location.pathname })
+    </script>
+  </head>
+  <body>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          Kiro
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          
+          <a href="/blog" data-section="blog">blog</a>
+          
+          <a href="/projects" data-section="projects" class="active" aria-current="page">projects</a>
+          
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      
+      
+
+
+
+<article class="post-content">
+  <h1 id="kiro">Kiro</h1>
+<p>Kiro is an experimental language for code that LLMs generate, review, and maintain. It compiles through Go.</p>
+<p>The design treats aggressive simplification as a feature: one obvious syntax, canonical formatting as part of the language, and signatures that spell out effects, fallibility, optionality, and concurrency so a model doesn't have to guess.</p>
+<pre><code class="language-ki">fn handler(req:http.Req) -&gt; R[http.Resp,str] !net {
+  return Ok(http.not_found())
+}
+</code></pre>
+<p>These are design goals, not a measured advantage over existing languages. The repository keeps the research plan, the probes, and the current limitations.</p>
+<p><a href="https://github.com/tonitienda/kiro-lang">Kiro on GitHub</a></p>
+
+</article>
+
+
+<p class="tags post-tags">
+  
+  <a href="tags/golang.html">golang</a>
+  
+  <a href="tags/ai.html">ai</a>
+  
+  <a href="tags/language.html">language</a>
+  
+  <a href="tags/oss.html">oss</a>
+  
+</p>
+
+
+<div class="comments">
+  
+  
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Kiro. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

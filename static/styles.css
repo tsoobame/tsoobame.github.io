@@ -304,6 +304,29 @@ svg {
     background: var(--wash);
 }
 
+/* Entries without a picture get their title set as the tile */
+.entry-photo-text {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 3;
+    padding: 0.75rem 0.9rem;
+    border-radius: 2px;
+    background: var(--wash);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.entry-lead .entry-photo-text {
+    aspect-ratio: 5 / 2;
+    padding: 1.5rem 2rem;
+    font-size: 3rem;
+}
+
 .entry-lead {
     grid-template-columns: 1fr;
     gap: 1.25rem;
