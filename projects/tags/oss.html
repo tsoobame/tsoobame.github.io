@@ -1,12 +1,21 @@
 
 
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="/static/styles.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
     <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/static/styles.css" rel="stylesheet" />
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id="
@@ -21,94 +30,86 @@
     </script>
   </head>
   <body>
-    <main>
-      <header>
-        <nav>
-          
-          <h2 style="width: 12rem; text-align: left">
-            
-            <a color="inherit" href="/blog"></a>
-          </h2>
-          <div class="navbar-links">
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/blog" color="inherit">blog</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              class="active"
-              
-            >
-              <a href="/projects" color="inherit">projects</a>
-            </button>
-            
-          </div>
-        </nav>
-      </header>
-
-      <div class="container mx-auto px-4 pt-8"><div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-   
-  
-  <div
-    class="md:col-span-2  bg-white rounded-lg shadow overflow-hidden hover:scale-105 transition"
-  >
-    <img
-    src="https://res.cloudinary.com/ddkok43g3/image/upload/w_600,f_auto,q_auto/gengo.jpg" alt="Gengo" class="w-full
-    h-48 object-cover">
     
-    <small class="text-gray-500 text-xs pl-2 inline-block">
-      Photo by
-      <a
-        href="https://unsplash.com/@bank_phrom?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash"
-        class="underline hover:text-[rgb(0,119,151)]"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        "Bank Phrom"
-      </a>
-    </small>
-    <div class="p-4">
-      <h2 class="text-xl font-semibold mb-2">
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          
+          <a href="/blog" data-section="blog">blog</a>
+          
+          <a href="/projects" data-section="projects" class="active" aria-current="page">projects</a>
+          
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      
+      <h1 class="section-title">projects</h1>
+
+<ol class="entries">
+  
+  
+  
+  
+  
+  
+  
+  
+  <li class="entry entry-lead" data-hero="gengo.jpg" data-image="">
+    <a class="entry-photo" href="/projects/gengo.html" tabindex="-1" aria-hidden="true">
+      <img
+        
+        src="https://res.cloudinary.com/ddkok43g3/image/upload/w_1600,ar_5:2,c_fill,g_auto,q_auto,f_auto/gengo.jpg"
+        
+        alt=""
+        
+      />
+    </a>
+    <div class="entry-body">
+      <p class="entry-date">
+        <time datetime="2025-05-13">2025-05-13</time>
+        
+      </p>
+      <h2 class="entry-title">
         <a href="/projects/gengo.html">Gengo</a>
       </h2>
-      <p
-        class="text-gray-600 mb-2 text-base"
-      >
-        This static site generator
+      <p class="entry-description">Gengo, the static site generator that builds this site, and why I started it</p>
+      <p class="tags">
+        
+        <a href="/projects/tags/golang.html">golang</a>
+        
+        <a href="/projects/tags/oss.html">oss</a>
+        
+        <a href="/projects/tags/cli.html">cli</a>
+        
       </p>
-      <div class="text-sm text-gray-400 mb-1">2025-05-13 </div>
-      <div class="flex flex-wrap gap-1">
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/projects/tags/golang.html">golang</a></span
-        >
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/projects/tags/oss.html">oss</a></span
-        >
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/projects/tags/cli.html">cli</a></span
-        >
-        
-      </div>
     </div>
-  </div>
+  </li>
   
-</div>
-</div>
+</ol>
 
-      <footer>
-        <div>
-          <p>&copy; 2025 . All rights reserved.</p>
-        </div>
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 . All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

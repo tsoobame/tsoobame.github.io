@@ -1,12 +1,21 @@
 
 
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>Talk, think, code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link href="/static/styles.css" rel="stylesheet" />
-    <title></title>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id="
@@ -21,89 +30,62 @@
     </script>
   </head>
   <body>
-    <main>
-      <header>
-        <nav>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          Talk, think, code
+        </a>
+        <nav class="site-nav" aria-label="Sections">
           
-          <h2 style="width: 12rem; text-align: left">
-            
-            <a color="inherit" href="/blog"></a>
-          </h2>
-          <div class="navbar-links">
-            
-            <button
-              tabindex="0"
-              type="button"
-              class="active"
-              
-            >
-              <a href="/blog" color="inherit">blog</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/projects" color="inherit">projects</a>
-            </button>
-            
-          </div>
+          <a href="/blog" data-section="blog" class="active" aria-current="page">blog</a>
+          
+          <a href="/projects" data-section="projects">projects</a>
+          
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <div class="container mx-auto px-4 pt-8"><div class="mb-8">
-  
-  <div class="text-end hero">
-    <img
-      src="https://res.cloudinary.com/ddkok43g3/image/upload/w_auto,h_400,c_fill,g_auto,q_auto,f_auto/talk-think-code.jpg"
-      alt=""
-      class="w-full h-[400px] object-cover rounded"
-    />
+    <main class="wrap">
+      
+      
 
+<figure class="post-hero">
+  <img
     
-    <div class="mt-2">
-      
-        <a
-          href="tags/software.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          software
-        </a>
-      
-        <a
-          href="tags/tdd.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          tdd
-        </a>
-      
-        <a
-          href="tags/pair-programming.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          pair-programming
-        </a>
-      
-    </div>
-
+    src="https://res.cloudinary.com/ddkok43g3/image/upload/w_1600,ar_5:2,c_fill,g_auto,q_auto,f_auto/talk-think-code.jpg"
     
-    <small class="text-gray-500 text-sm mt-2 inline-block">
-      Photo by
-      <a
-        href="https://unsplash.com/@pcbulai?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
-        class="underline hover:text-[rgb(0,119,151)]"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        "Paul Bulai"
-      </a>
-    </small>
-  </div>
-
+    alt=""
+    width="1600"
+    height="640"
+  />
   
-  <article class="post-content">
-    <h1 id="talk-think-code">Talk, think, code</h1>
+  <figcaption>
+    Photo by
+    <a
+      href="https://unsplash.com/@pcbulai?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Paul Bulai</a
+    >
+  </figcaption>
+  
+</figure>
+
+<article class="post-content">
+  <h1 id="talk-think-code">Talk, think, code</h1>
 <p>For many, software engineering evokes images of relentless coding and complex diagrams. Early in my career, I was no exception, prioritizing coding over thinking and definitely over talking. My aim was simple: deliver features one after another. The approach was straightforward: think only when necessary, find a solution, and then code. Talking was reserved for when there was leftover time.</p>
 <p>As I progressed in my career, it became increasingly clear that effective engineering relies more on discussions than on coding. Excellence in this field is about deeply understanding and breaking down problems through conversation, then carefully considering possible solutions and their trade-offs before choosing the best approach. Only then do we finally code the solution.</p>
 <p>The quality of the software isn't just about the implementation (like clean code), but more importantly, about the quality of the conversations that preceded it and the solutions chosen.</p>
@@ -115,24 +97,36 @@
 <p>Pair Programming stresses the importance of dialogue and critical thinking before starting to code. It merges different perspectives, informed by unique experiences and understandings of the problem, to develop a shared and refined approach to solving it. This enriches the development process, leading to a clearer understanding, a more detailed problem breakdown, and a more effective solution.</p>
 <p>Like TDD, Pair Programming encourages taking a step back to invest more in conversation and thought, slowing down the rush to code.</p>
 <h2 id="extra-domain-driven-design-ddd">Extra: Domain-Driven Design (DDD)</h2>
-<p>Although it was not part of the the interview, DDD also came to my mind.</p>
+<p>Although it was not part of the interview, DDD also came to my mind.</p>
 <p>Domain-Driven Design takes the idea of optimizing conversations and thinking in software development to another level. It's all about crafting a shared language—specific to the project's domain—that everyone, from developers to business stakeholders, uses. This common language ensures that when we talk about the project, there's no gap between what we say and what we code. It's like building a bridge between the problem space and the solution space, making sure that the conversations not only lead to better understanding but also directly influence the implementation in a meaningful way.</p>
 <p>DDD emphasizes the importance of deeply understanding the domain you're working in. By defining a ubiquitous language and using it consistently across conversations and in the code, we close the gap that often exists between what needs to be done and how it's executed. This approach streamlines the development process, making it more efficient and ensuring that the solutions are more aligned with the business goals and user needs.</p>
 <p>Like TDD and Pair Programming, DDD encourages us to slow down and invest more in the upfront thought process. It shows how powerful and essential clear communication and shared understanding are in delivering high-quality software.</p>
 
-  </article>
-  <div>
-    
-    
-  </div>
-</div>
+</article>
+
+
+<p class="tags post-tags">
+  
+  <a href="tags/software.html">software</a>
+  
+  <a href="tags/tdd.html">tdd</a>
+  
+  <a href="tags/pair-programming.html">pair-programming</a>
+  
+</p>
+
+
+<div class="comments">
+  
+  
 </div>
 
-      <footer>
-        <div>
-          <p>&copy; 2025 . All rights reserved.</p>
-        </div>
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Talk, think, code. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

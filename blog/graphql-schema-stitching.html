@@ -1,12 +1,21 @@
 
 
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>Graphql Schema Stitching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link href="/static/styles.css" rel="stylesheet" />
-    <title></title>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id="
@@ -21,100 +30,75 @@
     </script>
   </head>
   <body>
-    <main>
-      <header>
-        <nav>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          Graphql Schema Stitching
+        </a>
+        <nav class="site-nav" aria-label="Sections">
           
-          <h2 style="width: 12rem; text-align: left">
-            
-            <a color="inherit" href="/blog"></a>
-          </h2>
-          <div class="navbar-links">
-            
-            <button
-              tabindex="0"
-              type="button"
-              class="active"
-              
-            >
-              <a href="/blog" color="inherit">blog</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/projects" color="inherit">projects</a>
-            </button>
-            
-          </div>
+          <a href="/blog" data-section="blog" class="active" aria-current="page">blog</a>
+          
+          <a href="/projects" data-section="projects">projects</a>
+          
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <div class="container mx-auto px-4 pt-8"><div class="mb-8">
-  
-  <div class="text-end hero">
-    <img
-      src="https://res.cloudinary.com/ddkok43g3/image/upload/w_auto,h_400,c_fill,g_auto,q_auto,f_auto/graphql-schema-stitching.jpg"
-      alt=""
-      class="w-full h-[400px] object-cover rounded"
-    />
+    <main class="wrap">
+      
+      
 
+<figure class="post-hero">
+  <img
     
-    <div class="mt-2">
-      
-        <a
-          href="tags/javascript.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          javascript
-        </a>
-      
-        <a
-          href="tags/graphql.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          graphql
-        </a>
-      
-        <a
-          href="tags/api.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          api
-        </a>
-      
-    </div>
-
+    src="https://res.cloudinary.com/ddkok43g3/image/upload/w_1600,ar_5:2,c_fill,g_auto,q_auto,f_auto/graphql-schema-stitching.jpg"
     
-    <small class="text-gray-500 text-sm mt-2 inline-block">
-      Photo by
-      <a
-        href="https://unsplash.com/@anetakpawlik?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
-        class="underline hover:text-[rgb(0,119,151)]"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        "Aneta Pawlik"
-      </a>
-    </small>
-  </div>
-
+    alt=""
+    width="1600"
+    height="640"
+  />
   
-  <article class="post-content">
-    <h1 id="graphql-schema-stitching">Graphql Schema Stitching</h1>
+  <figcaption>
+    Photo by
+    <a
+      href="https://unsplash.com/@anetakpawlik?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Aneta Pawlik</a
+    >
+  </figcaption>
+  
+</figure>
+
+<article class="post-content">
+  <h1 id="graphql-schema-stitching">Graphql Schema Stitching</h1>
+<blockquote>
+<p><strong>Note:</strong> this post was written in 2019 against <code>graphql-tools</code> v4 and <code>apollo-server-express</code> v2. <code>makeRemoteExecutableSchema</code> and <code>mergeSchemas</code> have since been replaced by <code>stitchSchemas</code> in newer <code>graphql-tools</code> releases, and Apollo Federation is nowadays the more common way of composing services. The concepts still apply, and the install commands below pin the versions the code was written for.</p>
+</blockquote>
 <p>I am going to write a short (?) post about how to create a simple API Gateway that exposes two services using Graphql Stitching. I am assuming some knowledge about graphql and Apollo Server.<br />
 We will use express, nodejs and apollo for the service and a technique called schema stitching.<br />
-If you want to learn more about Graphql you can go to the official site.</p>
+If you want to learn more about Graphql you can go to the <a href="https://graphql.org/">official site</a>.</p>
 <h2 id="why-do-we-need-api-gateways-and-schema-stitching">Why do we need Api gateways and schema stitching</h2>
-<p>I will write a whole post about the reasons we had to use Graphql in our services and in our Api Gateway.<br />
-Here I am offering a short explanation:<br />
+<p>Here is a short explanation:<br />
 In real world scenarios we are creating independent and autonomous (micro)services. The less data they share, the less they need to call each other and the less coupled they are, the better.<br />
 Many times a service manages entities (or parts of entities) that hold an id about another entity but does not need to know more details. For example an inventory service might manage productID and available units, but does not need to know about the name of the product or about its price.<br />
 Inventory service will be able to run all its operations and apply the rules it manages without requesting information to any other service.<br />
 Users, on the other hand, will need to see this scattered data together in one screen. In order to avoid too many requests from the UI, an API Gateway can offer a single endpoint where UI can request the data needed for a specific functionality/screen in one request, and the Gateway can orchestrate the calls to other services, cache results if needed, etc.</p>
-<h2 id="letx27s-start-working">Let's start working</h2>
+<h2 id="lets-start-working">Let's start working</h2>
 <p>Let's create a folder as the root for our project:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>mkdir graphql-stitching
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">cd</span> graphql-stitching
@@ -123,10 +107,10 @@ Users, on the other hand, will need to see this scattered data together in one s
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>mkdir songs
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">cd</span> songs
 </span></span><span style="display:flex;"><span>npm init -y
-</span></span><span style="display:flex;"><span>npm install express graphql apollo-server-express body-parser
+</span></span><span style="display:flex;"><span>npm install express cors body-parser graphql@14 graphql-tag graphql-tools@4 apollo-server-express@2
 </span></span></code></pre><p>We are going to create our schema first:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>touch schema.js
-</span></span></code></pre><h4 id="schemajs">schema.js</h4>
+</span></span></code></pre><h3 id="schemajs">schema.js</h3>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#000;font-weight:bold">const</span> { makeExecutableSchema } <span style="color:#000;font-weight:bold">=</span> require(<span style="color:#d14">&#34;graphql-tools&#34;</span>);
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">const</span> gql <span style="color:#000;font-weight:bold">=</span> require(<span style="color:#d14">&#34;graphql-tag&#34;</span>);
 </span></span><span style="display:flex;"><span>
@@ -165,8 +149,7 @@ Users, on the other hand, will need to see this scattered data together in one s
 </span></span><span style="display:flex;"><span>  typeDefs,
 </span></span><span style="display:flex;"><span>  resolvers,
 </span></span><span style="display:flex;"><span>});
-</span></span></code></pre><p>We are defining a list of songs.<br />
-The type Song (id, title) and two queries for getting all songs and one song by id.</p>
+</span></span></code></pre><p>We are defining a list of songs, the type Song (id, title) and two queries for getting all songs and one song by id.</p>
 <p>Let's create the api:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>touch index.js
 </span></span></code></pre><h3 id="indexjs">index.js</h3>
@@ -197,9 +180,9 @@ The type Song (id, title) and two queries for getting all songs and one song by 
 </span></span><span style="display:flex;"><span>app.listen(<span style="color:#099">3000</span>, () =&gt; {
 </span></span><span style="display:flex;"><span>  console.log(<span style="color:#d14">&#34;Song services listening to 3000...&#34;</span>);
 </span></span><span style="display:flex;"><span>});
-</span></span></code></pre><p>We create a simple express service using apollo engine to expose both the api and the playground to tests our api.</p>
+</span></span></code></pre><p>We create a simple express service using apollo engine to expose both the api and the playground to test our api.</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>node index.js
-</span></span></code></pre><p>and open the <!-- raw HTML omitted -->songs api<!-- raw HTML omitted --><br />
+</span></span></code></pre><p>and open the <a href="http://localhost:3000/api">songs api</a>.<br />
 You will see the playground, so you can run the first query:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span>songs<span style="color:#bbb"> </span>{<span style="color:#bbb">
@@ -215,8 +198,8 @@ You will see the playground, so you can run the first query:</p>
 </span></span><span style="display:flex;"><span>touch index.js
 </span></span><span style="display:flex;"><span>touch schema.js
 </span></span><span style="display:flex;"><span>npm init -y
-</span></span><span style="display:flex;"><span>npm install express graphql apollo-server-express body-parser graphql-tag
-</span></span></code></pre><p>index.js will be similar to the previous one. Only the port number needs to be different</p>
+</span></span><span style="display:flex;"><span>npm install express cors body-parser graphql@14 graphql-tag graphql-tools@4 apollo-server-express@2
+</span></span></code></pre><p>index.js will be similar to the previous one. Only the port number needs to be different:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#000;font-weight:bold">const</span> express <span style="color:#000;font-weight:bold">=</span> require(<span style="color:#d14">&#34;express&#34;</span>);
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">const</span> { ApolloServer } <span style="color:#000;font-weight:bold">=</span> require(<span style="color:#d14">&#34;apollo-server-express&#34;</span>);
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">const</span> cors <span style="color:#000;font-weight:bold">=</span> require(<span style="color:#d14">&#34;cors&#34;</span>);
@@ -284,19 +267,19 @@ You will see the playground, so you can run the first query:</p>
 </span></span><span style="display:flex;"><span>  typeDefs,
 </span></span><span style="display:flex;"><span>  resolvers,
 </span></span><span style="display:flex;"><span>});
-</span></span></code></pre><p>The difference is that movie has a reference to songs. Specifically mainSongId. Since both services are isolated and are autonomous, movie service does not know where songs service is, or what data a songs holds. Only knows that a movie has a main song and it holds its ID.</p>
+</span></span></code></pre><p>The difference is that movie has a reference to songs. Specifically mainSongId. Since both services are isolated and are autonomous, movie service does not know where songs service is, or what data a song holds. It only knows that a movie has a main song and it holds its ID.</p>
 <p>If we run the project in the same way</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>node index.js
-</span></span></code></pre><p>we can see the <!-- raw HTML omitted -->playground<!-- raw HTML omitted --> and run our test queries.</p>
-<h2 id="letx27s-start-the-interesting-part-our-api-gateway">Let's start the interesting part. Our Api gateway</h2>
+</span></span></code></pre><p>we can see the <a href="http://localhost:3001/api">playground</a> and run our test queries.</p>
+<h2 id="lets-start-the-interesting-part-our-api-gateway">Let's start the interesting part. Our Api gateway</h2>
 <p>We are going to create the same files. From project root:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>mkdir apigateway
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">cd</span> apigateway
 </span></span><span style="display:flex;"><span>touch index.js
 </span></span><span style="display:flex;"><span>touch schema.js
 </span></span><span style="display:flex;"><span>npm init -y
-</span></span><span style="display:flex;"><span>npm install express graphql apollo-server-express body-parser graphql-tag apollo-link-http node-fetch
-</span></span></code></pre><p>The schema will created based on the schemas of the other services, so we are going to stitch and expose them in the api gateway.</p>
+</span></span><span style="display:flex;"><span>npm install express cors body-parser graphql@14 graphql-tag graphql-tools@4 apollo-server-express@2 apollo-link-http node-fetch@2
+</span></span></code></pre><p>The schema will be created based on the schemas of the other services, so we are going to stitch and expose them in the api gateway.</p>
 <h3 id="schemajs-1">schema.js</h3>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#000;font-weight:bold">const</span> {
 </span></span><span style="display:flex;"><span>  introspectSchema,
@@ -322,10 +305,10 @@ You will see the playground, so you can run the first query:</p>
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">async</span> <span style="color:#000;font-weight:bold">function</span> createSchemas() {
-</span></span><span style="display:flex;"><span>  <span style="color:#000;font-weight:bold">const</span> movieSchema <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">await</span> createServiceSchema(SongsUrl);
-</span></span><span style="display:flex;"><span>  <span style="color:#000;font-weight:bold">const</span> songsSchema <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">await</span> createServiceSchema(MoviesUrl);
+</span></span><span style="display:flex;"><span>  <span style="color:#000;font-weight:bold">const</span> moviesSchema <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">await</span> createServiceSchema(MoviesUrl);
+</span></span><span style="display:flex;"><span>  <span style="color:#000;font-weight:bold">const</span> songsSchema <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">await</span> createServiceSchema(SongsUrl);
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  <span style="color:#000;font-weight:bold">return</span> mergeSchemas({ schemas<span style="color:#000;font-weight:bold">:</span> [songsSchema, movieSchema] });
+</span></span><span style="display:flex;"><span>  <span style="color:#000;font-weight:bold">return</span> mergeSchemas({ schemas<span style="color:#000;font-weight:bold">:</span> [songsSchema, moviesSchema] });
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>module.exports <span style="color:#000;font-weight:bold">=</span> createSchemas();
@@ -365,7 +348,7 @@ We need to run the previous services in order to be able to execute this one. Fr
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>node movies/index.js &amp;
 </span></span><span style="display:flex;"><span>node songs/index.js &amp;
 </span></span><span style="display:flex;"><span>node apigateway/index.js
-</span></span></code></pre><p>If we go to the api gateway playground we can query movies and songs in the same query:</p>
+</span></span></code></pre><p>If we go to the <a href="http://localhost:4000/api">api gateway playground</a> we can query movies and songs in the same query:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span>movies<span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>id<span style="color:#bbb">
@@ -378,22 +361,33 @@ We need to run the previous services in order to be able to execute this one. Fr
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>title<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span>}<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb">
-</span></span></span></code></pre><p>This was an introduction to schema stitching. In part 2 I will show some more concepts and real case scenarios like extending the services' schema in the api gateway with custom resolvers, how to optimize by using dataloaders.<br />
-If you have any questions about graphql schema stitching or about api gateway in general, please add your comment or contact me.</p>
+</span></span></span></code></pre><p>This was an introduction to schema stitching. The natural next steps are extending the services' schemas in the api gateway with custom resolvers (for example, resolving a movie's <code>mainSong</code> from the songs service) and batching those calls with <a href="/blog/data-loader.html">dataloaders</a>.</p>
 
-  </article>
-  <div>
-    
-    
-  </div>
-</div>
+</article>
+
+
+<p class="tags post-tags">
+  
+  <a href="tags/javascript.html">javascript</a>
+  
+  <a href="tags/graphql.html">graphql</a>
+  
+  <a href="tags/api.html">api</a>
+  
+</p>
+
+
+<div class="comments">
+  
+  
 </div>
 
-      <footer>
-        <div>
-          <p>&copy; 2025 . All rights reserved.</p>
-        </div>
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Graphql Schema Stitching. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

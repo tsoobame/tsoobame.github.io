@@ -1,12 +1,21 @@
 
 
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>Simple Blue Green deployment with Multipass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link href="/static/styles.css" rel="stylesheet" />
-    <title></title>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id="
@@ -21,98 +30,64 @@
     </script>
   </head>
   <body>
-    <main>
-      <header>
-        <nav>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          Simple Blue Green deployment with Multipass
+        </a>
+        <nav class="site-nav" aria-label="Sections">
           
-          <h2 style="width: 12rem; text-align: left">
-            
-            <a color="inherit" href="/blog"></a>
-          </h2>
-          <div class="navbar-links">
-            
-            <button
-              tabindex="0"
-              type="button"
-              class="active"
-              
-            >
-              <a href="/blog" color="inherit">blog</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/projects" color="inherit">projects</a>
-            </button>
-            
-          </div>
+          <a href="/blog" data-section="blog" class="active" aria-current="page">blog</a>
+          
+          <a href="/projects" data-section="projects">projects</a>
+          
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <div class="container mx-auto px-4 pt-8"><div class="mb-8">
-  
-  <div class="text-end hero">
-    <img
-      src="https://res.cloudinary.com/ddkok43g3/image/upload/w_auto,h_400,c_fill,g_auto,q_auto,f_auto/blue-green-deployment.jpg"
-      alt=""
-      class="w-full h-[400px] object-cover rounded"
-    />
+    <main class="wrap">
+      
+      
 
+<figure class="post-hero">
+  <img
     
-    <div class="mt-2">
-      
-        <a
-          href="tags/devops.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          devops
-        </a>
-      
-        <a
-          href="tags/deployment.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          deployment
-        </a>
-      
-        <a
-          href="tags/multipass.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          multipass
-        </a>
-      
-        <a
-          href="tags/vm.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          vm
-        </a>
-      
-    </div>
-
+    src="https://res.cloudinary.com/ddkok43g3/image/upload/w_1600,ar_5:2,c_fill,g_auto,q_auto,f_auto/blue-green-deployment.jpg"
     
-    <small class="text-gray-500 text-sm mt-2 inline-block">
-      Photo by
-      <a
-        href="https://unsplash.com/@brian_yuri?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash"
-        class="underline hover:text-[rgb(0,119,151)]"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        "Brian Yurasits"
-      </a>
-    </small>
-  </div>
-
+    alt=""
+    width="1600"
+    height="640"
+  />
   
-  <article class="post-content">
-    <h1 id="blue-green-deployment">Blue green deployment</h1>
+  <figcaption>
+    Photo by
+    <a
+      href="https://unsplash.com/@brian_yuri?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Brian Yurasits</a
+    >
+  </figcaption>
+  
+</figure>
+
+<article class="post-content">
+  <h1 id="simple-blue-green-deployment-with-multipass">Simple Blue Green deployment with Multipass</h1>
 <h2 id="motivation">Motivation</h2>
-<p>I follow <a href="https://x.com/levelsio?lang=en">Pieter Levels</a> and he uses (and inspires others to use) a simple tech stack and process. And codes directly on the production VPS. That saves him tons of money (no cloud, k8s, etc) and makes fixing bugs in production very simple.</p>
+<p>I follow <a href="https://x.com/levelsio?lang=en">Pieter Levels</a> and he uses (and inspires others to use) a simple tech stack and process, and codes directly on the production VPS. That saves him tons of money (no cloud, k8s, etc) and makes fixing bugs in production very simple.</p>
 <p>At the time of this post <a href="https://ramen.tools/@levelsio">the tools he uses are</a>:</p>
 <ul>
 <li>PHP and JS (with JQuery) as programming language</li>
@@ -121,7 +96,7 @@
 <li>Cloudflare for cdn and content caching</li>
 </ul>
 <p>That works well for an indie dev and with interpreted languages.<br />
-For compiled languages, thought, things get a bit trickier:</p>
+For compiled languages, though, things get a bit trickier:</p>
 <ul>
 <li>You need to compile the app
 <ul>
@@ -153,143 +128,34 @@ I am not responsible for any issues caused in production systems due to followin
 <p>I assume knowledge of Go and HTTP servers and basic knowledge about nginx (at least that it exists and what it does).</p>
 <p>Let's start!</p>
 <h2 id="block-1-configure-the-vm-with-nginx-and-the-simple-golang-server">Block 1: Configure the VM with nginx and the simple golang server</h2>
-<svg viewBox="0 0 800.000000 300.000000"  xmlns="http://www.w3.org/2000/svg">
-<!-- Background -->
-<rect width="800.000000" height="300.000000" fill="#ccc"></rect>
-<g transform="translate(50.000000,25.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <g class="ns" filter="url(#softShadow)">
-            <rect x="0" y="0" width="250.000000" height="200.000000" rx="3.906250" fill="#e6f3ff" stroke="#666"/>
-            <rect x="0" y="0" width="250.000000" height="20.952380" rx="3.906250" ry="3.906250" fill="#e6f3ff" stroke="#666"/>
-            <rect x="39.062500" y="4.761900" width="187.500000" height="11.428560" rx="2.343750" fill="#fff" stroke="#666" opacity="0.85"/>
-            <rect x="4.687500" y="26.666660" width="240.625000" height="167.619040" rx="2.343750" fill="#ffffff" stroke="#666" opacity="0.9"/>
-    </g>
-    <text x="132.812500" y="10.476180" text-anchor="middle" dominant-baseline="middle"
-            font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-            font-size="10.000000" fill="#666">http://multipass/home</text>
-    <text x="125.000000" y="110.476180" text-anchor="middle" dominant-baseline="middle"
-            font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-            font-size="25" fill="#666">Home Page</text>
-    
-<g transform="translate(5.468750,6.666660)">
-        <circle r="2.343750" cx="0" cy="3.117188" fill="#ff5f57"/>
-        <circle r="2.343750" cx="7.031250" cy="3.117188" fill="#febc2e"/>
-        <circle r="2.343750" cx="14.062500" cy="3.117188" fill="#28c840"/>
-</g>
-
-
-</g>
-</g>
-<g transform="translate(350.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-        <g class="ns" filter="url(#softShadow)">
-                <rect x="0" y="0" width="400.000000" height="200.000000" rx="6.250000" fill="#666" stroke="#eee"/>
-                <rect x="0" y="0" width="400.000000" height="20.952380" rx="6.250000" ry="6.250000" fill="#666" stroke="#eee"/>
-                <rect x="7.500000" y="26.666660" width="385.000000" height="167.619040" rx="3.750000" fill="#f0f8ff" stroke="#eee" opacity="0.9"/>
-        </g>    
-        
-        
-        <text x="62.500000" 
-                y="10.761900" 
-                text-anchor="start" 
-                dominant-baseline="middle"
-                font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-                font-size="14.000000000000002" 
-                fill="#eee">ubuntu@multipass</text>
-        
-<g transform="translate(8.750000,6.666660)">
-        <circle r="3.750000" cx="0" cy="4.987500" fill="#ff5f57"/>
-        <circle r="3.750000" cx="11.250000" cy="4.987500" fill="#febc2e"/>
-        <circle r="3.750000" cx="22.500000" cy="4.987500" fill="#28c840"/>
-</g>
-
-
-        
-</g>
-<g transform="translate(-330.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="#f0f8ff" stroke="#333" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#009639"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">N</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="16.000000">nginx</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:80</text>
-</g>
-</g>
-<g transform="translate(-150.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="#f0f8ff" stroke="#333" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#00ADD8"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">Go</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="16.000000">app</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:8081</text>
-</g>
-</g>
-</g>
+<svg viewBox="0 0 800.000000 250.000000" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(20.000000,25.000000)"><g class="nagare-window nagare-browser" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="248.5" height="198.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="4.69" y="26.67" width="240.62" height="167.62" rx="7" fill="#ffffff" stroke="#cfd4dc" stroke-width="1"/><circle cx="11.2" cy="13.33" r="3.73" fill="#ff5f57"/><circle cx="22.77" cy="13.33" r="3.73" fill="#febc2e"/><circle cx="34.35" cy="13.33" r="3.73" fill="#28c840"/><rect x="47.68" y="5.87" width="154.64" height="14.93" rx="7.47" fill="#ffffff" stroke="#cfd4dc" stroke-width="1"/><text x="55.89" y="13.33" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" fill="#667085" dominant-baseline="central">http://multipass/home</text><text x="125" y="110.48" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.09" fill="#667085" dominant-baseline="central" text-anchor="middle">Home Page</text></g></g>
+<g transform="translate(340.000000,25.000000)"><g class="nagare-window nagare-vm" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="438.5" height="198.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="8.25" y="26.67" width="423.5" height="167.62" rx="7" fill="#f7f8fa" stroke="#cfd4dc" stroke-width="1"/><circle cx="11.2" cy="13.33" r="3.73" fill="#ff5f57"/><circle cx="22.77" cy="13.33" r="3.73" fill="#febc2e"/><circle cx="34.35" cy="13.33" r="3.73" fill="#28c840"/><text x="220" y="13.33" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" fill="#667085" dominant-baseline="central" text-anchor="middle" font-weight="600">ubuntu@multipass</text></g></g>
+<g transform="translate(365.000000,100.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" font-weight="600">nginx</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#667085" dominant-baseline="central">:80</text></g></g>
+<g transform="translate(585.000000,100.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" font-weight="600">app</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#667085" dominant-baseline="central">:8081</text></g></g>
 
 <g class="connector">
     <defs>
-        <marker id="arrowhead-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+        <marker id="arrowhead-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
         </marker>
     </defs>
     <polyline
-        points="300.00,125.00 377.50,125.00" stroke="#1f2937" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-9)"
+        points="270.00,125.00 365.00,125.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-13)"
     />
 </g>
 
 
 <g class="connector">
     <defs>
-        <marker id="arrowhead-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+        <marker id="arrowhead-14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
         </marker>
     </defs>
     <polyline
-        points="527.50,125.00 557.50,125.00" stroke="#1f2937" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-10)"
+        points="535.00,125.00 585.00,125.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-14)"
     />
 </g>
 
@@ -455,9 +321,10 @@ We can pass the port it has to listen to via cli args.</p>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre><p>We will need to update our scripts to handle the nginx configuration:</p>
 <ol>
-<li>Add nginx.conf transfer to <code>prepare.sh</code>:</li>
+<li>Add nginx.conf transfer to <code>prepare.sh</code> (creating the target folder in the VM first):</li>
 </ol>
-<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>multipass transfer ./nginx/nginx.conf bluegreen-demo:nginx/nginx.conf
+<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>multipass <span style="color:#0086b3">exec</span> bluegreen-demo -- mkdir -p nginx
+</span></span><span style="display:flex;"><span>multipass transfer ./nginx/nginx.conf bluegreen-demo:nginx/nginx.conf
 </span></span></code></pre><ol start="2">
 <li>Add nginx configuration to <code>apply.sh</code>:</li>
 </ol>
@@ -465,11 +332,8 @@ We can pass the port it has to listen to via cli args.</p>
 </span></span><span style="display:flex;"><span>sudo nginx -s reload
 </span></span></code></pre><p>Let's try it out by running:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>./scripts/ci.sh
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Now we should be able to access our app using the port 80:
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#d14">```</span>shell
-</span></span><span style="display:flex;"><span><span style="color:#008080">VM_IP</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>multipass info bluegreen-demo | grep IPv4 | awk <span style="color:#d14">&#39;{print $2}&#39;</span><span style="color:#000;font-weight:bold">)</span>
+</span></span></code></pre><p>Now we should be able to access our app using the port 80:</p>
+<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#008080">VM_IP</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>multipass info bluegreen-demo | grep IPv4 | awk <span style="color:#d14">&#39;{print $2}&#39;</span><span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>curl -s http://<span style="color:#008080">$VM_IP</span>/healthz | jq
 </span></span></code></pre><p>We have nginx serving our app.</p>
@@ -482,346 +346,68 @@ We can pass the port it has to listen to via cli args.</p>
 <li>Switch traffic to the new version once it's ready</li>
 </ul>
 <p>Here's how it works:</p>
-<svg viewBox="0 0 800.000000 300.000000"  xmlns="http://www.w3.org/2000/svg">
-<!-- Background -->
-<rect width="800.000000" height="300.000000" fill="#ccc"></rect>
-<g transform="translate(50.000000,10.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <g class="ns" filter="url(#softShadow)">
-            <rect x="0" y="0" width="250.000000" height="200.000000" rx="3.906250" fill="#e6f3ff" stroke="rgb(0, 119, 194)"/>
-            <rect x="0" y="0" width="250.000000" height="20.952380" rx="3.906250" ry="3.906250" fill="#e6f3ff" stroke="rgb(0, 119, 194)"/>
-            <rect x="39.062500" y="4.761900" width="187.500000" height="11.428560" rx="2.343750" fill="#fff" stroke="rgb(0, 119, 194)" opacity="0.85"/>
-            <rect x="4.687500" y="26.666660" width="240.625000" height="167.619040" rx="2.343750" fill="#ffffff" stroke="rgb(0, 119, 194)" opacity="0.9"/>
-    </g>
-    <text x="132.812500" y="10.476180" text-anchor="middle" dominant-baseline="middle"
-            font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-            font-size="10.000000" fill="rgb(0, 119, 194)">http://multipass/home</text>
-    <text x="125.000000" y="110.476180" text-anchor="middle" dominant-baseline="middle"
-            font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-            font-size="25" fill="rgb(0, 119, 194)">Blue</text>
-    
-<g transform="translate(5.468750,6.666660)">
-        <circle r="2.343750" cx="0" cy="3.117188" fill="#ff5f57"/>
-        <circle r="2.343750" cx="7.031250" cy="3.117188" fill="#febc2e"/>
-        <circle r="2.343750" cx="14.062500" cy="3.117188" fill="#28c840"/>
-</g>
-
-
-</g>
-</g>
-<g transform="translate(350.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-        <g class="ns" filter="url(#softShadow)">
-                <rect x="0" y="0" width="400.000000" height="200.000000" rx="6.250000" fill="#666" stroke="#eee"/>
-                <rect x="0" y="0" width="400.000000" height="20.952380" rx="6.250000" ry="6.250000" fill="#666" stroke="#eee"/>
-                <rect x="7.500000" y="26.666660" width="385.000000" height="167.619040" rx="3.750000" fill="#f0f8ff" stroke="#eee" opacity="0.9"/>
-        </g>    
-        
-        
-        <text x="62.500000" 
-                y="10.761900" 
-                text-anchor="start" 
-                dominant-baseline="middle"
-                font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-                font-size="14.000000000000002" 
-                fill="#eee">ubuntu@multipass</text>
-        
-<g transform="translate(8.750000,6.666660)">
-        <circle r="3.750000" cx="0" cy="4.987500" fill="#ff5f57"/>
-        <circle r="3.750000" cx="11.250000" cy="4.987500" fill="#febc2e"/>
-        <circle r="3.750000" cx="22.500000" cy="4.987500" fill="#28c840"/>
-</g>
-
-
-        
-</g>
-<g transform="translate(-330.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="#f0f8ff" stroke="#333" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#009639"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">N</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="16.000000">nginx</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:80</text>
-</g>
-</g>
-<g transform="translate(-150.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="rgb(0, 119, 194)" stroke="#fff" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#00ADD8"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">Go</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="16.000000">blue</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:8081</text>
-</g>
-</g>
-<g transform="translate(-150.000000,120.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="rgb(0, 118, 108)" stroke="#fff" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#00ADD8"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">Go</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="16.000000">green</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:8082</text>
-</g>
-</g>
-</g>
+<svg viewBox="0 0 800.000000 250.000000" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(20.000000,25.000000)"><g class="nagare-window nagare-browser" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="248.5" height="198.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="4.69" y="26.67" width="240.62" height="167.62" rx="7" fill="#ffffff" stroke="#cfd4dc" stroke-width="1"/><circle cx="11.2" cy="13.33" r="3.73" fill="#ff5f57"/><circle cx="22.77" cy="13.33" r="3.73" fill="#febc2e"/><circle cx="34.35" cy="13.33" r="3.73" fill="#28c840"/><rect x="47.68" y="5.87" width="154.64" height="14.93" rx="7.47" fill="#ffffff" stroke="#cfd4dc" stroke-width="1"/><text x="55.89" y="13.33" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" fill="rgb(0, 119, 194)" dominant-baseline="central" fill-opacity="0.85">http://multipass/home</text><text x="125" y="110.48" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.09" fill="rgb(0, 119, 194)" dominant-baseline="central" text-anchor="middle">Blue</text></g></g>
+<g transform="translate(340.000000,25.000000)"><g class="nagare-window nagare-vm" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="438.5" height="198.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="8.25" y="26.67" width="423.5" height="167.62" rx="7" fill="#f7f8fa" stroke="#cfd4dc" stroke-width="1"/><circle cx="11.2" cy="13.33" r="3.73" fill="#ff5f57"/><circle cx="22.77" cy="13.33" r="3.73" fill="#febc2e"/><circle cx="34.35" cy="13.33" r="3.73" fill="#28c840"/><text x="220" y="13.33" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" fill="#667085" dominant-baseline="central" text-anchor="middle" font-weight="600">ubuntu@multipass</text></g></g>
+<g transform="translate(365.000000,100.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" font-weight="600">nginx</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#667085" dominant-baseline="central">:80</text></g></g>
+<g transform="translate(585.000000,60.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="rgb(0, 119, 194)" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" dominant-baseline="central" font-weight="600">blue</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#fff" dominant-baseline="central" fill-opacity="0.7">:8081</text></g></g>
+<g transform="translate(585.000000,140.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="rgb(0, 118, 108)" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" dominant-baseline="central" font-weight="600">green</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#fff" dominant-baseline="central" fill-opacity="0.7">:8082</text></g></g>
 
 <g class="connector">
     <defs>
-        <marker id="arrowhead-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+        <marker id="arrowhead-15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
         </marker>
     </defs>
     <polyline
-        points="300.00,110.00 377.50,110.00" stroke="#1f2937" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-11)"
+        points="270.00,125.00 365.00,125.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-15)"
     />
 </g>
 
 
 <g class="connector">
     <defs>
-        <marker id="arrowhead-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+        <marker id="arrowhead-16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
         </marker>
     </defs>
     <polyline
-        points="527.50,110.00 557.50,110.00" stroke="#1f2937" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-12)"
+        points="535.00,125.00 559.00,125.00 559.00,85.00 585.00,85.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-16)"
     />
 </g>
 
 </svg><p>And after deploying and switching:</p>
-<svg viewBox="0 0 800.000000 300.000000"  xmlns="http://www.w3.org/2000/svg">
-<!-- Background -->
-<rect width="800.000000" height="300.000000" fill="#ccc"></rect>
-<g transform="translate(50.000000,10.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <g class="ns" filter="url(#softShadow)">
-            <rect x="0" y="0" width="250.000000" height="200.000000" rx="3.906250" fill="#e6f3ff" stroke="rgb(0, 118, 108)"/>
-            <rect x="0" y="0" width="250.000000" height="20.952380" rx="3.906250" ry="3.906250" fill="#e6f3ff" stroke="rgb(0, 118, 108)"/>
-            <rect x="39.062500" y="4.761900" width="187.500000" height="11.428560" rx="2.343750" fill="#fff" stroke="rgb(0, 118, 108)" opacity="0.85"/>
-            <rect x="4.687500" y="26.666660" width="240.625000" height="167.619040" rx="2.343750" fill="#ffffff" stroke="rgb(0, 118, 108)" opacity="0.9"/>
-    </g>
-    <text x="132.812500" y="10.476180" text-anchor="middle" dominant-baseline="middle"
-            font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-            font-size="10.000000" fill="rgb(0, 118, 108)">http://multipass/home</text>
-    <text x="125.000000" y="110.476180" text-anchor="middle" dominant-baseline="middle"
-            font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-            font-size="25" fill="rgb(0, 118, 108)">Green</text>
-    
-<g transform="translate(5.468750,6.666660)">
-        <circle r="2.343750" cx="0" cy="3.117188" fill="#ff5f57"/>
-        <circle r="2.343750" cx="7.031250" cy="3.117188" fill="#febc2e"/>
-        <circle r="2.343750" cx="14.062500" cy="3.117188" fill="#28c840"/>
-</g>
-
-
-</g>
-</g>
-<g transform="translate(350.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-        <g class="ns" filter="url(#softShadow)">
-                <rect x="0" y="0" width="400.000000" height="200.000000" rx="6.250000" fill="#666" stroke="#eee"/>
-                <rect x="0" y="0" width="400.000000" height="20.952380" rx="6.250000" ry="6.250000" fill="#666" stroke="#eee"/>
-                <rect x="7.500000" y="26.666660" width="385.000000" height="167.619040" rx="3.750000" fill="#f0f8ff" stroke="#eee" opacity="0.9"/>
-        </g>    
-        
-        
-        <text x="62.500000" 
-                y="10.761900" 
-                text-anchor="start" 
-                dominant-baseline="middle"
-                font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-                font-size="14.000000000000002" 
-                fill="#eee">ubuntu@multipass</text>
-        
-<g transform="translate(8.750000,6.666660)">
-        <circle r="3.750000" cx="0" cy="4.987500" fill="#ff5f57"/>
-        <circle r="3.750000" cx="11.250000" cy="4.987500" fill="#febc2e"/>
-        <circle r="3.750000" cx="22.500000" cy="4.987500" fill="#28c840"/>
-</g>
-
-
-        
-</g>
-<g transform="translate(-330.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="#f0f8ff" stroke="#333" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#009639"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">N</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="16.000000">nginx</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#333"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:80</text>
-</g>
-</g>
-<g transform="translate(-150.000000,120.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="rgb(0, 119, 194)" stroke="#fff" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#00ADD8"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">Go</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="16.000000">blue</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:8081</text>
-</g>
-</g>
-<g transform="translate(-150.000000,0.000000)">
-<g transform="translate(0.000000,0.000000)">
-    <rect x="0" y="0" width="150.000000" height="40.000000"
-          rx="4.000000" ry="4.000000"
-          fill="rgb(0, 118, 108)" stroke="#fff" stroke-width="2"/>
-
-    
-    
-    <g transform="translate(6.000000,6.000000)">
-        
-        <rect x="0" y="0" width="28.000000" height="28.000000" fill="#00ADD8"/>
-        <text x="14.000000" y="19.600000"
-              fill="#ffffff" font-family="Arial" font-size="16.800000"
-              text-anchor="middle">Go</text>
-        
-    </g>
-
-    <text x="46.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="16.000000">green</text>
-
-    <text x="144.000000"
-          y="24.000000"
-          fill="#fff"
-          font-family="Arial"
-          font-size="14.000000"
-          text-anchor="end">:8082</text>
-</g>
-</g>
-</g>
+<svg viewBox="0 0 800.000000 250.000000" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(20.000000,25.000000)"><g class="nagare-window nagare-browser" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="248.5" height="198.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="4.69" y="26.67" width="240.62" height="167.62" rx="7" fill="#ffffff" stroke="#cfd4dc" stroke-width="1"/><circle cx="11.2" cy="13.33" r="3.73" fill="#ff5f57"/><circle cx="22.77" cy="13.33" r="3.73" fill="#febc2e"/><circle cx="34.35" cy="13.33" r="3.73" fill="#28c840"/><rect x="47.68" y="5.87" width="154.64" height="14.93" rx="7.47" fill="#ffffff" stroke="#cfd4dc" stroke-width="1"/><text x="55.89" y="13.33" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" fill="rgb(0, 118, 108)" dominant-baseline="central" fill-opacity="0.85">http://multipass/home</text><text x="125" y="110.48" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.09" fill="rgb(0, 118, 108)" dominant-baseline="central" text-anchor="middle">Green</text></g></g>
+<g transform="translate(340.000000,25.000000)"><g class="nagare-window nagare-vm" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="438.5" height="198.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="8.25" y="26.67" width="423.5" height="167.62" rx="7" fill="#f7f8fa" stroke="#cfd4dc" stroke-width="1"/><circle cx="11.2" cy="13.33" r="3.73" fill="#ff5f57"/><circle cx="22.77" cy="13.33" r="3.73" fill="#febc2e"/><circle cx="34.35" cy="13.33" r="3.73" fill="#28c840"/><text x="220" y="13.33" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" fill="#667085" dominant-baseline="central" text-anchor="middle" font-weight="600">ubuntu@multipass</text></g></g>
+<g transform="translate(365.000000,100.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" font-weight="600">nginx</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#667085" dominant-baseline="central">:80</text></g></g>
+<g transform="translate(585.000000,60.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="rgb(0, 119, 194)" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" dominant-baseline="central" font-weight="600">blue</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#fff" dominant-baseline="central" fill-opacity="0.7">:8081</text></g></g>
+<g transform="translate(585.000000,140.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="rgb(0, 118, 108)" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#fff" dominant-baseline="central" font-weight="600">green</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#fff" dominant-baseline="central" fill-opacity="0.7">:8082</text></g></g>
 
 <g class="connector">
     <defs>
-        <marker id="arrowhead-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+        <marker id="arrowhead-17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
         </marker>
     </defs>
     <polyline
-        points="300.00,110.00 377.50,110.00" stroke="#1f2937" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-13)"
+        points="270.00,125.00 365.00,125.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-17)"
     />
 </g>
 
 
 <g class="connector">
     <defs>
-        <marker id="arrowhead-14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+        <marker id="arrowhead-18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
         </marker>
     </defs>
     <polyline
-        points="527.50,110.00 557.50,110.00" stroke="#1f2937" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-14)"
+        points="535.00,125.00 559.00,125.00 559.00,165.00 585.00,165.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-18)"
     />
 </g>
 
@@ -870,24 +456,13 @@ We can pass the port it has to listen to via cli args.</p>
 </span></span><span style="display:flex;"><span>	http.<span style="color:#900;font-weight:bold">ListenAndServe</span>(<span style="color:#d14">&#34;:&#34;</span><span style="color:#000;font-weight:bold">+*</span>port, <span style="color:#000;font-weight:bold">nil</span>)
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre><h3 id="updating-the-deployment-scripts-for-blue-green">Updating the Deployment Scripts for Blue-Green</h3>
-<p>Now that we've added color support to our server, we need to update our existing deployment scripts to handle the blue-green deployment strategy. Let's modify each script to support this new functionality:</p>
-<h4 id="updates-to-preparesh">Updates to prepare.sh</h4>
-<p>We'll update our existing <code>prepare.sh</code> script to handle the nginx configuration files for blue-green deployment:</p>
+<p>Now that we've added color support to our server, we need to update our deployment scripts so that each deployment goes to the color that is <strong>not</strong> receiving traffic.</p>
+<p><code>prepare.sh</code> does not change. <code>apply.sh</code> is where the logic lives:</p>
+<h4 id="updates-to-applysh">Updates to apply.sh</h4>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#999;font-weight:bold;font-style:italic">#! /bin/bash
 </span></span></span><span style="display:flex;"><span><span style="color:#999;font-weight:bold;font-style:italic"></span>
-</span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Cross-compile for Linux ARM64</span>
-</span></span><span style="display:flex;"><span><span style="color:#008080">GOOS</span><span style="color:#000;font-weight:bold">=</span>linux <span style="color:#008080">GOARCH</span><span style="color:#000;font-weight:bold">=</span>arm64 go build -o bluegreendemo cmd/main.go
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Transfer all required files to the VM</span>
-</span></span><span style="display:flex;"><span>multipass transfer ./bluegreendemo bluegreen-demo:bluegreendemo
-</span></span><span style="display:flex;"><span>multipass transfer ./nginx/nginx.conf bluegreen-demo:nginx/nginx.conf
-</span></span><span style="display:flex;"><span>multipass transfer ./scripts/apply.sh bluegreen-demo:apply.sh
-</span></span></code></pre><h4 id="updates-to-applysh">Updates to apply.sh</h4>
-<p>We'll enhance our existing <code>apply.sh</code> script to handle the blue-green deployment logic:</p>
-<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#999;font-weight:bold;font-style:italic">#! /bin/bash
-</span></span></span><span style="display:flex;"><span><span style="color:#999;font-weight:bold;font-style:italic"></span>
-</span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Get current active color</span>
-</span></span><span style="display:flex;"><span><span style="color:#008080">CURRENT_COLOR</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>curl -s http://localhost/status | jq -r .color<span style="color:#000;font-weight:bold">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Get current active color (empty on the very first deployment)</span>
+</span></span><span style="display:flex;"><span><span style="color:#008080">CURRENT_COLOR</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>curl -s http://localhost/status | jq -r .color 2&gt;/dev/null<span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Determine next deployment color</span>
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">if</span> <span style="color:#000;font-weight:bold">[</span> <span style="color:#d14">&#34;</span><span style="color:#008080">$CURRENT_COLOR</span><span style="color:#d14">&#34;</span> <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;blue&#34;</span> <span style="color:#000;font-weight:bold">]</span>; <span style="color:#000;font-weight:bold">then</span>
@@ -909,21 +484,24 @@ We can pass the port it has to listen to via cli args.</p>
 </span></span><span style="display:flex;"><span>mv bluegreendemo /app/<span style="color:#008080">$NEXT_COLOR</span>
 </span></span><span style="display:flex;"><span>chmod +x /app/<span style="color:#008080">$NEXT_COLOR</span>
 </span></span><span style="display:flex;"><span>/app/<span style="color:#008080">$NEXT_COLOR</span> --port <span style="color:#008080">$NEXT_PORT</span> --color <span style="color:#008080">$NEXT_COLOR</span> &amp;
-</span></span><span style="display:flex;"><span>sleep <span style="color:#099">2</span>  <span style="color:#998;font-style:italic"># Wait for startup</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Wait until the new instance is healthy (10 seconds max)</span>
+</span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">for</span> i in <span style="color:#000;font-weight:bold">$(</span>seq <span style="color:#099">1</span> 10<span style="color:#000;font-weight:bold">)</span>; <span style="color:#000;font-weight:bold">do</span>
+</span></span><span style="display:flex;"><span>    curl -sf http://localhost:<span style="color:#008080">$NEXT_PORT</span>/healthz &gt; /dev/null <span style="color:#000;font-weight:bold">&amp;&amp;</span> <span style="color:#0086b3">break</span>
+</span></span><span style="display:flex;"><span>    sleep <span style="color:#099">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">done</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Verify deployment</span>
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">if</span> curl -s http://localhost:<span style="color:#008080">$NEXT_PORT</span>/status | grep -q <span style="color:#d14">&#34;</span><span style="color:#008080">$NEXT_COLOR</span><span style="color:#d14">&#34;</span>; <span style="color:#000;font-weight:bold">then</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#998;font-style:italic"># Switch traffic</span>
-</span></span><span style="display:flex;"><span>    sudo mv *.conf /etc/nginx/
-</span></span><span style="display:flex;"><span>    sudo ln -sf /etc/nginx/<span style="color:#008080">$NEXT_COLOR</span>.conf /etc/nginx/upstream.conf
-</span></span><span style="display:flex;"><span>    sudo nginx -s reload
-</span></span><span style="display:flex;"><span>    <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Switched to </span><span style="color:#008080">$NEXT_COLOR</span><span style="color:#d14">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;</span><span style="color:#008080">$NEXT_COLOR</span><span style="color:#d14"> is up on port </span><span style="color:#008080">$NEXT_PORT</span><span style="color:#d14">&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">else</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Deployment failed - new version not responding&#34;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#0086b3">exit</span> <span style="color:#099">1</span>
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">fi</span>
-</span></span></code></pre><h4 id="updates-to-cish">Updates to ci.sh</h4>
-<p>We'll update our existing <code>ci.sh</code> script to handle the verification of the deployment switch:</p>
+</span></span></code></pre><p>Instead of sleeping for a fixed amount of time, the script polls the health endpoint and continues as soon as the new instance answers.<br />
+The script needs <code>jq</code> inside the VM. If it is not there yet: <code>multipass exec bluegreen-demo -- sudo apt install jq -y</code>.</p>
+<h4 id="updates-to-cish">Updates to ci.sh</h4>
+<p><code>ci.sh</code> now reports which color is being served through nginx:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#999;font-weight:bold;font-style:italic">#! /bin/bash
 </span></span></span><span style="display:flex;"><span><span style="color:#999;font-weight:bold;font-style:italic"></span>
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Preparing deployment...&#34;</span>
@@ -932,21 +510,20 @@ We can pass the port it has to listen to via cli args.</p>
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Deploying new version...&#34;</span>
 </span></span><span style="display:flex;"><span>multipass <span style="color:#0086b3">exec</span> bluegreen-demo -- ./apply.sh
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Verify the switch</span>
+</span></span><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Check which version is being served</span>
 </span></span><span style="display:flex;"><span><span style="color:#008080">VM_IP</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>multipass info bluegreen-demo | grep IPv4 | awk <span style="color:#d14">&#39;{print $2}&#39;</span><span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Current version:&#34;</span>
 </span></span><span style="display:flex;"><span>curl -s http://<span style="color:#008080">$VM_IP</span>/status | jq
-</span></span></code></pre><p>If we run the ci again we should find this line:</p>
-<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>./scripts/ci.sh
+</span></span></code></pre><p>The instance we started in Block 1 (<code>/app/app</code>) is still listening on port 8081 and it knows nothing about colors, so we stop it once and then deploy twice:</p>
+<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>multipass <span style="color:#0086b3">exec</span> bluegreen-demo -- pkill -f /app/app
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>...
-</span></span><span style="display:flex;"><span>Deployment failed! Current color is still blue
+</span></span><span style="display:flex;"><span>./scripts/ci.sh   <span style="color:#998;font-style:italic"># deploys blue on port 8081</span>
+</span></span><span style="display:flex;"><span>./scripts/ci.sh   <span style="color:#998;font-style:italic"># deploys green on port 8082</span>
 </span></span></code></pre><p>If we check from the host:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#008080">VM_IP</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>multipass info bluegreen-demo | grep IPv4 | awk <span style="color:#d14">&#39;{print $2}&#39;</span><span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Checking green&#34;</span>
 </span></span><span style="display:flex;"><span>curl -s http://<span style="color:#008080">$VM_IP</span>:8082/status | jq -r .color
-</span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Checking default&#34;</span>
 </span></span><span style="display:flex;"><span>curl -s http://<span style="color:#008080">$VM_IP</span>/status | jq -r .color
@@ -955,11 +532,11 @@ We can pass the port it has to listen to via cli args.</p>
 </span></span><span style="display:flex;"><span>green
 </span></span><span style="display:flex;"><span>Checking default
 </span></span><span style="display:flex;"><span>blue
-</span></span></code></pre><p>Green is running properly but nginx still points to <code>blue</code> (we hardcoded it, remember?)</p>
+</span></span></code></pre><p>Green is running properly but nginx still points to <code>blue</code> (we hardcoded port 8081, remember?)</p>
 <h3 id="configuring-nginx-for-zero-downtime-switching">Configuring Nginx for Zero-Downtime Switching</h3>
-<p>The final piece is setting up nginx to smoothly switch between versions. The key is to use nginx's upstream feature and symbolic links to make the switch instant and atomic.</p>
+<p>The final piece is making nginx switch between versions. We will use nginx's <code>upstream</code> feature and a symbolic link that points to the configuration of the active color.</p>
 <h4 id="1-setting-up-the-configuration-structure">1. Setting up the Configuration Structure</h4>
-<p>We'll create three configuration files:</p>
+<p>We'll have three configuration files:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>nginx/
 </span></span><span style="display:flex;"><span>    nginx.conf         # Main configuration with routing logic
 </span></span><span style="display:flex;"><span>    blue.conf          # Blue instance configuration (port 8081)
@@ -994,59 +571,81 @@ We can pass the port it has to listen to via cli args.</p>
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre><h4 id="4-implementing-the-switch-mechanism">4. Implementing the Switch Mechanism</h4>
-<p>The switching mechanism is simple but effective:</p>
 <ol>
 <li>
-<p>Upload the configuration:</p>
-<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>multipass transfer ./nginx/nginx.conf bluegreen-demo:nginx/nginx.conf
+<p>Transfer the two new files in <code>prepare.sh</code>, next to <code>nginx.conf</code>:</p>
+<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>multipass transfer ./nginx/blue.conf bluegreen-demo:nginx/blue.conf
+</span></span><span style="display:flex;"><span>multipass transfer ./nginx/green.conf bluegreen-demo:nginx/green.conf
 </span></span></code></pre></li>
 <li>
-<p>Set up the active configuration using a symbolic link:</p>
-<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>sudo mv *.conf /etc/nginx/
-</span></span><span style="display:flex;"><span>sudo ln -sf /etc/nginx/<span style="color:#008080">$NEXT_COLOR</span>.conf /etc/nginx/upstream.conf
-</span></span><span style="display:flex;"><span>sudo nginx -s reload
+<p>In <code>apply.sh</code>, switch traffic once the new version is verified:</p>
+<pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#998;font-style:italic"># Verify deployment</span>
+</span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">if</span> curl -s http://localhost:<span style="color:#008080">$NEXT_PORT</span>/status | grep -q <span style="color:#d14">&#34;</span><span style="color:#008080">$NEXT_COLOR</span><span style="color:#d14">&#34;</span>; <span style="color:#000;font-weight:bold">then</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#998;font-style:italic"># Switch traffic</span>
+</span></span><span style="display:flex;"><span>    sudo cp nginx/*.conf /etc/nginx/
+</span></span><span style="display:flex;"><span>    sudo ln -sf /etc/nginx/<span style="color:#008080">$NEXT_COLOR</span>.conf /etc/nginx/upstream.conf
+</span></span><span style="display:flex;"><span>    sudo nginx -s reload
+</span></span><span style="display:flex;"><span>    <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Switched to </span><span style="color:#008080">$NEXT_COLOR</span><span style="color:#d14">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">else</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0086b3">echo</span> <span style="color:#d14">&#34;Deployment failed - new version not responding&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0086b3">exit</span> <span style="color:#099">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">fi</span>
 </span></span></code></pre></li>
 </ol>
 <p>This setup gives us two key benefits:</p>
 <ul>
-<li><strong>Zero Downtime</strong>: The switch is instant and atomic</li>
-<li><strong>Easy Rollback</strong>: We can quickly switch back by changing the symbolic link</li>
+<li><strong>No dropped requests</strong>: nginx only reads the configuration on <code>reload</code>, and the reload is graceful. New workers start with the new upstream while the old workers finish the requests they were already serving. The previous color keeps running, so those in-flight requests complete normally.</li>
+<li><strong>Easy Rollback</strong>: The previous version is still running. We can switch back by pointing the symbolic link to the other color and reloading nginx.</li>
 </ul>
-<p>If we run our ci again and again we should be seeing our color changing from green to blue:</p>
+<p>If we run our ci again and again we should see the color alternating between green and blue:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span><span style="color:#008080">VM_IP</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>multipass info bluegreen-demo | grep IPv4 | awk <span style="color:#d14">&#39;{print $2}&#39;</span><span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>./scripts/ci.sh
 </span></span><span style="display:flex;"><span>curl -s http://<span style="color:#008080">$VM_IP</span>/status | jq -r .color
 </span></span></code></pre><h3 id="conclusion">Conclusion</h3>
-<p>We've successfully created a simple but effective blue-green deployment system that:</p>
+<p>We've created a simple blue-green deployment system that:</p>
 <ul>
-<li>Enables zero-downtime deployments on a single VPS</li>
-<li>Uses nginx for instant traffic switching</li>
+<li>Deploys new versions on a single VPS without dropping requests</li>
+<li>Uses nginx for traffic switching</li>
 <li>Keeps the previous version ready for quick rollbacks</li>
 <li>Requires minimal infrastructure</li>
 </ul>
+<p>There are things this setup does not cover: the instances do not survive a reboot of the VM (they would need a systemd unit), and database migrations need their own strategy since both versions share the same data.</p>
 <p>This approach shows how we can adapt modern deployment practices to a lean, cost-effective setup inspired by <a href="https://x.com/levelsio?lang=en">levelsio</a>'s philosophy. While this example uses Go, the same principles can work with any compiled language.</p>
 <h4 id="next-steps">Next Steps</h4>
-<p>In the upcoming post, we'll take this solution further by:</p>
+<p>Some ways of taking this solution further:</p>
 <ul>
 <li>Integrating it with GitHub Actions for automated deployments</li>
-<li>Adding Cloudflare on top of our server to minimize the amount of traffic and process the app has to perform</li>
+<li>Adding Cloudflare in front of the server to reduce the traffic and work the app has to handle</li>
 </ul>
-<p>Stay tuned to see how we can make this simple setup even more robust!</p>
 
-  </article>
-  <div>
-    
-    
-  </div>
-</div>
+</article>
+
+
+<p class="tags post-tags">
+  
+  <a href="tags/devops.html">devops</a>
+  
+  <a href="tags/deployment.html">deployment</a>
+  
+  <a href="tags/multipass.html">multipass</a>
+  
+  <a href="tags/vm.html">vm</a>
+  
+</p>
+
+
+<div class="comments">
+  
+  
 </div>
 
-      <footer>
-        <div>
-          <p>&copy; 2025 . All rights reserved.</p>
-        </div>
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Simple Blue Green deployment with Multipass. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

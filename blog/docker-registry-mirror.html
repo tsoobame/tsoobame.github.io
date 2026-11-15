@@ -1,12 +1,21 @@
 
 
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>Local docker registry mirror</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link href="/static/styles.css" rel="stylesheet" />
-    <title></title>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id="
@@ -21,92 +30,65 @@
     </script>
   </head>
   <body>
-    <main>
-      <header>
-        <nav>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          Local docker registry mirror
+        </a>
+        <nav class="site-nav" aria-label="Sections">
           
-          <h2 style="width: 12rem; text-align: left">
-            
-            <a color="inherit" href="/blog"></a>
-          </h2>
-          <div class="navbar-links">
-            
-            <button
-              tabindex="0"
-              type="button"
-              class="active"
-              
-            >
-              <a href="/blog" color="inherit">blog</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/projects" color="inherit">projects</a>
-            </button>
-            
-          </div>
+          <a href="/blog" data-section="blog" class="active" aria-current="page">blog</a>
+          
+          <a href="/projects" data-section="projects">projects</a>
+          
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <div class="container mx-auto px-4 pt-8"><div class="mb-8">
-  
-  <div class="text-end hero">
-    <img
-      src="https://res.cloudinary.com/ddkok43g3/image/upload/w_auto,h_400,c_fill,g_auto,q_auto,f_auto/docker-registry-mirror.jpg"
-      alt=""
-      class="w-full h-[400px] object-cover rounded"
-    />
+    <main class="wrap">
+      
+      
 
+<figure class="post-hero">
+  <img
     
-    <div class="mt-2">
-      
-        <a
-          href="tags/docker.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          docker
-        </a>
-      
-        <a
-          href="tags/development.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          development
-        </a>
-      
-        <a
-          href="tags/tools.html"
-          class="inline-block bg-[rgb(0,119,151)] text-white text-xs font-medium px-2 py-1 rounded me-1"
-        >
-          tools
-        </a>
-      
-    </div>
-
+    src="https://res.cloudinary.com/ddkok43g3/image/upload/w_1600,ar_5:2,c_fill,g_auto,q_auto,f_auto/docker-registry-mirror.jpg"
     
-    <small class="text-gray-500 text-sm mt-2 inline-block">
-      Photo by
-      <a
-        href="https://unsplash.com/@guibolduc?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
-        class="underline hover:text-[rgb(0,119,151)]"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        "Guillaume Bolduc"
-      </a>
-    </small>
-  </div>
-
+    alt=""
+    width="1600"
+    height="640"
+  />
   
-  <article class="post-content">
-    <h1 id="docker-registry-local-mirror">Docker Registry Local Mirror</h1>
+  <figcaption>
+    Photo by
+    <a
+      href="https://unsplash.com/@guibolduc?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Guillaume Bolduc</a
+    >
+  </figcaption>
+  
+</figure>
+
+<article class="post-content">
+  <h1 id="docker-registry-local-mirror">Docker Registry Local Mirror</h1>
 <h2 id="why-i-needed-it">Why I needed it</h2>
 <p>I recently started working on some personal projects to do and learn things that I had in my TODO list for a very long time.<br />
-One the moments when I work on it is during my (long) commuting times when I go to the office or somewhere else by train.<br />
+One of the moments when I work on them is during my (long) commuting times when I go to the office or somewhere else by train.<br />
 In order to get my docker images I need internet connection provided by my phone and it brings a couple of problems:</p>
 <ul>
 <li>I don't have a large amount of GB per month so I am exhausting my available data pretty soon.</li>
@@ -116,74 +98,103 @@ In order to get my docker images I need internet connection provided by my phone
 are downloaded there is no problem but I like keeping the amount of images in my system under control, so I want to be able to do:</p>
 <pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>docker rmi -f <span style="color:#000;font-weight:bold">$(</span>docker images -aq<span style="color:#000;font-weight:bold">)</span>
 </span></span></code></pre><p>often.</p>
-<p>I thought that if would be cool to have a mirror of the docker registry with the images I use so I can keep running this command and <code>pull</code> the images<br />
+<p>I thought that it would be cool to have a mirror of the docker registry with the images I use so I can keep running this command and <code>pull</code> the images<br />
 from my computer.</p>
-<p>That's why I decided to try out and add a docker registri mirror in my machine. And it turned out much easier than I expected.</p>
+<p>That's why I decided to try out and add a docker registry mirror on my machine. And it turned out much easier than I expected.</p>
 <h2 id="how-it-works">How it works</h2>
-<!-- raw HTML omitted -->
-<pre><code class="language-mermaid">sequenceDiagram
+<svg viewBox="0 0 800.000000 220.000000" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(10.000000,20.000000)"><g class="nagare-window nagare-terminal" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="218.5" height="118.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="3.84" y="19.2" width="212.32" height="96.96" rx="7" fill="#1f2430" stroke="#cfd4dc" stroke-width="1"/><circle cx="8.06" cy="9.6" r="2.69" fill="#ff5f57"/><circle cx="16.4" cy="9.6" r="2.69" fill="#febc2e"/><circle cx="24.73" cy="9.6" r="2.69" fill="#28c840"/><text x="110" y="9.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#667085" dominant-baseline="central" text-anchor="middle" font-weight="600">me</text><text x="16.44" y="38.11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.6" fill="#14b8a6" dominant-baseline="central">~/project</text><text x="16.44" y="58.27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.6" fill="#e6e9ef" dominant-baseline="central">$ docker pull ubuntu</text></g></g>
+<g transform="translate(270.000000,55.000000)"><g class="nagare-card nagare-rectangle" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="148.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><text x="75" y="25" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" text-anchor="middle" font-weight="600">docker daemon</text></g></g>
+<g transform="translate(460.000000,55.000000)"><g class="nagare-card nagare-server" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="168.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><rect x="5" y="7" width="36" height="36" rx="9" fill="#3b82f6" fill-opacity="0.14"/><g transform="translate(12.2,14.2) scale(0.9000)" fill="none" stroke="#3b82f6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g><text x="45" y="17.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" font-weight="600">mirror</text><text x="45" y="33.32" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" fill="#667085" dominant-baseline="central">:5000</text></g></g>
+<g transform="translate(490.000000,135.000000)"><g class="nagare-cylinder" transform="translate(0, 0)"><path d="M0.75 9 V66 A54.25 8.25 0 0 0 109.25 66 V9" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><ellipse cx="55" cy="9" rx="54.25" ry="8.25" fill="#ffffff"/><ellipse cx="55" cy="9" rx="54.25" ry="8.25" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-width="1.5"/><text x="55" y="37.9" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#1d2433" dominant-baseline="central" text-anchor="middle" font-weight="600">cached images</text><text x="55" y="50.98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.5" fill="#667085" dominant-baseline="central" text-anchor="middle">local disk</text></g></g>
+<g transform="translate(670.000000,55.000000)"><g class="nagare-card nagare-rectangle" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="118.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><text x="60" y="25" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" text-anchor="middle" font-weight="600">Docker Hub</text></g></g>
 
-actor me
-participant DockerDaemon
-participant RegistryMirror
-participant DockerRegistry
+<g class="connector">
+    <defs>
+        <marker id="arrowhead-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
+        </marker>
+    </defs>
+    <polyline
+        points="230.00,80.00 270.00,80.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-5)"
+    />
+</g>
 
 
-me -&gt;&gt;+ DockerDaemon: docker-compose(up)
-DockerDaemon -&gt;&gt; RegistryMirror: start
-DockerDaemon --&gt;&gt;- me: ok
+<g class="connector">
+    <defs>
+        <marker id="arrowhead-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
+        </marker>
+    </defs>
+    <polyline
+        points="420.00,80.00 460.00,80.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-6)"
+    />
+</g>
 
-rect rgb(200,230,250)
-    note right of me: Online / First pull
 
-    me -&gt;&gt;+ DockerDaemon: pull(ubuntu)
-    DockerDaemon -&gt;&gt; RegistryMirror: pull(ubuntu)
-    RegistryMirror -&gt;&gt; DockerRegistry: pull(ubuntu)
-    DockerRegistry --&gt;&gt; RegistryMirror: ubuntu
-    RegistryMirror -&gt;&gt; RegistryMirror: store(ubuntu)
-    RegistryMirror --&gt;&gt; DockerDaemon: ubuntu
-    DockerDaemon --&gt;&gt; me: 
-end
+<g class="connector">
+    <defs>
+        <marker id="arrowhead-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
+        </marker>
+    </defs>
+    <polyline
+        points="630.00,80.00 670.00,80.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-7)"
+    />
+</g>
 
-rect rgb(200,230,250)
-    note right of me: Offline / Second pull
 
-    me -&gt;&gt;+ DockerDaemon: pull(ubuntu)
-    DockerDaemon -&gt;&gt; RegistryMirror: pull(ubuntu)
-    RegistryMirror --&gt;&gt; DockerDaemon: ubuntu
-    DockerDaemon --&gt;&gt; me: 
-end
+<g class="connector">
+    <defs>
+        <marker id="arrowhead-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
+        </marker>
+    </defs>
+    <polyline
+        points="545.00,105.00 545.00,135.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-8)"
+    />
+</g>
 
-rect rgb(200,230,250)
-    note right of me: Offline / First pull
-
-    me -&gt;&gt;+ DockerDaemon: pull(alpine)
-    DockerDaemon -&gt;&gt; RegistryMirror: pull(alpine)
-    RegistryMirror -x DockerRegistry: pull(alpine)
-    RegistryMirror --x DockerDaemon: error
-    DockerDaemon --x me: error
-end
-</code></pre>
-<!-- raw HTML omitted -->
-<p><img src="https://tsoobame.github.io/images/posts/docker-registry-mermaid.png" alt="docker registry sequence diagram" /><br />
-<!-- raw HTML omitted -->I did not configure mermaid in my blog yet. I will replace the image with the diagram when it is ready<!-- raw HTML omitted --></p>
+</svg><p>The docker daemon is configured to pull through the mirror, and the mirror keeps every image it serves on local disk:</p>
+<ul>
+<li><strong>Online, first pull</strong>: the mirror does not have the image, so it pulls it from Docker Hub, stores it and returns it.</li>
+<li><strong>Offline, image already pulled</strong>: the mirror returns its stored copy and Docker Hub is never contacted.</li>
+<li><strong>Offline, image never pulled</strong>: the mirror cannot reach Docker Hub, so the pull fails.</li>
+</ul>
 <h2 id="how-can-you-use-it">How can you use it</h2>
 <p>The code and the explanation on how to use it can be found in the <a href="https://github.com/tonitienda/docker-registry-mirror">docker-registry-mirror repository</a>.</p>
 <p>Happy (and low data usage) programming!</p>
 
-  </article>
-  <div>
-    
-    
-  </div>
-</div>
+</article>
+
+
+<p class="tags post-tags">
+  
+  <a href="tags/docker.html">docker</a>
+  
+  <a href="tags/development.html">development</a>
+  
+  <a href="tags/tools.html">tools</a>
+  
+</p>
+
+
+<div class="comments">
+  
+  
 </div>
 
-      <footer>
-        <div>
-          <p>&copy; 2025 . All rights reserved.</p>
-        </div>
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Local docker registry mirror. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>
