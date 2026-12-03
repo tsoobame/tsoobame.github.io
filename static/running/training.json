@@ -123,6 +123,14 @@
       "runningSeconds": 1259,
       "distanceKm": 2.69,
       "pace": "7:47/km"
+    },
+    {
+      "date": "2026-12-03",
+      "week": 1,
+      "type": "strength",
+      "routine": "A",
+      "durationMinutes": 10,
+      "effort": 3
     }
   ],
   "next": {
