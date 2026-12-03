@@ -1,0 +1,236 @@
+{
+  "version": "1.0",
+  "issued": "2026-12-02",
+  "updated": "2026-12-03",
+  "goal": "Early 2028",
+  "weeks": [
+    {
+      "start": "2026-12-02",
+      "end": "2026-12-06",
+      "baseline": [
+        21,
+        15
+      ],
+      "ceiling": [
+        21,
+        15
+      ]
+    },
+    {
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "baseline": [
+        15,
+        15,
+        18
+      ],
+      "ceiling": [
+        18,
+        18,
+        20
+      ]
+    },
+    {
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "baseline": [
+        16,
+        17,
+        20
+      ],
+      "ceiling": [
+        20,
+        20,
+        23
+      ]
+    },
+    {
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "baseline": [
+        15,
+        16,
+        19
+      ],
+      "ceiling": [
+        18,
+        20,
+        20
+      ]
+    },
+    {
+      "start": "2026-12-28",
+      "end": "2027-01-03",
+      "baseline": [
+        18,
+        19,
+        21
+      ],
+      "ceiling": [
+        22,
+        22,
+        25
+      ]
+    },
+    {
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "baseline": [
+        20,
+        21,
+        23
+      ],
+      "ceiling": [
+        24,
+        24,
+        28
+      ]
+    },
+    {
+      "start": "2027-01-11",
+      "end": "2027-01-17",
+      "baseline": [
+        22,
+        23,
+        25
+      ],
+      "ceiling": [
+        25,
+        25,
+        33
+      ]
+    },
+    {
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "baseline": [
+        24,
+        25,
+        28
+      ],
+      "ceiling": [
+        25,
+        28,
+        35
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-12-02",
+      "week": 1,
+      "type": "run",
+      "runningSeconds": 1259,
+      "distanceKm": 2.69,
+      "pace": "7:47/km"
+    }
+  ],
+  "next": {
+    "date": "2026-12-05",
+    "week": 1,
+    "session": 2,
+    "segments": [
+      {
+        "type": "Walk",
+        "minutes": 10
+      },
+      {
+        "type": "Continuous jog",
+        "minutes": 15
+      },
+      {
+        "type": "Walk",
+        "minutes": 10
+      }
+    ],
+    "effort": "3–4/10",
+    "pace": "None",
+    "terrain": "Mostly flat"
+  },
+  "roadmap": [
+    [
+      "Rebuilding",
+      "Dec 2026 – Jan 2027",
+      "Comfortable continuous 25–40 min runs; 3 runs/week"
+    ],
+    [
+      "Aerobic foundation",
+      "Feb – Apr 2027",
+      "Comfortable 5–8 km; introduce strides and a longer run"
+    ],
+    [
+      "Stronger runner",
+      "May – Aug 2027",
+      "Comfortable 10 km; controlled tempo and gentle hills"
+    ],
+    [
+      "Endurance development",
+      "Sep – Nov 2027",
+      "Long runs toward 14–16 km"
+    ],
+    [
+      "Race preparation",
+      "Dec 2027 – early 2028",
+      "Long runs 16–19 km and taper"
+    ],
+    [
+      "Half marathon",
+      "Early 2028",
+      "21.1 km"
+    ]
+  ],
+  "milestones": [
+    {
+      "name": "Comfortable 30 min",
+      "original": "Jan 2027 (provisional)",
+      "revised": null,
+      "actual": null
+    },
+    {
+      "name": "Comfortable 5 km",
+      "original": "Feb–Apr 2027",
+      "revised": null,
+      "actual": null
+    },
+    {
+      "name": "Comfortable 8 km",
+      "original": "Feb–Apr 2027",
+      "revised": null,
+      "actual": null
+    },
+    {
+      "name": "Comfortable 10 km",
+      "original": "May–Aug 2027",
+      "revised": null,
+      "actual": null
+    },
+    {
+      "name": "Long run 14–16 km",
+      "original": "Sep–Nov 2027",
+      "revised": null,
+      "actual": null
+    },
+    {
+      "name": "Long run 16–19 km",
+      "original": "Dec 2027–early 2028",
+      "revised": null,
+      "actual": null
+    },
+    {
+      "name": "Half marathon",
+      "original": "Early 2028",
+      "revised": null,
+      "actual": null
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-12-02",
+      "version": "1.0",
+      "decision": "Use the revised eight-week plan as baseline and the original as ceiling. Preserve original projections and adapt to recovery and availability."
+    }
+  ],
+  "forecastReviews": [],
+  "closedWeeks": [],
+  "revisedForecasts": []
+}
