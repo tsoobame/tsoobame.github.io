@@ -1,1 +1,16 @@
 .run-dashboard{--rd-line:color-mix(in srgb,currentColor 18%,transparent);--rd-panel:color-mix(in srgb,currentColor 4%,transparent);font-variant-numeric:tabular-nums;max-width:1000px;margin:auto;padding-block:1.5rem}.run-dashboard h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}.run-dashboard h2{margin:2rem 0 1rem}.run-dashboard h3{margin:0 0 .7rem}.rd-kicker,.rd-note{font-size:.85rem;opacity:.76}.rd-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0}.rd-nav a{border:1px solid var(--rd-line);border-radius:8px;padding:.4rem .65rem;text-decoration:none}.rd-card{border:1px solid var(--rd-line);border-radius:14px;background:var(--rd-panel);padding:1rem;margin-bottom:.75rem;min-width:0}.rd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.75rem}.rd-metric strong{display:block;font-size:1.65rem;line-height:1.25}.rd-metric span{font-size:.85rem;opacity:.8}.rd-band{display:flex;gap:3px;overflow:hidden;border-radius:8px;margin:1rem 0}.rd-band div{background:#64748b;color:white;padding:.7rem .2rem;text-align:center;min-width:0;font-size:.85rem}.rd-band .jog{background:#15803d}.rd-detail{display:flex;justify-content:space-between;border-top:1px solid var(--rd-line);padding:.5rem 0;gap:1rem}.rd-hr>div{border-left:6px solid var(--band);padding:.2rem .8rem;margin:.75rem 0}.rd-hr p,.rd-phase p{margin:.25rem 0}.rd-phase{border-left:2px solid #799e88;padding:0 0 1.3rem 1rem;margin-left:.4rem;position:relative}.rd-phase:before{content:"";position:absolute;left:-6px;top:.4rem;width:10px;height:10px;background:#799e88;border-radius:50%}.rd-phase:first-child:before{background:#16a34a}.rd-phase:last-child{border-color:transparent;padding-bottom:0}.rd-phase small{opacity:.75}.run-dashboard svg{width:100%;height:auto;display:block}.rd-legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.8rem}.rd-legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:.25rem}.rd-table{overflow-x:auto}.rd-table table{width:100%;border-collapse:collapse;font-size:.9rem}.rd-table td,.rd-table th{padding:.45rem;border-bottom:1px solid var(--rd-line);text-align:left;white-space:nowrap}.run-dashboard dt{font-weight:700}.run-dashboard dd{margin:0 0 .65rem;opacity:.8}.run-dashboard section{scroll-margin-top:1rem}
+/* Dashboard charts already use the site's theme palette. Do not apply the
+   global dark-mode inversion intended for static light-theme diagrams. */
+.post-content .run-dashboard svg.rd-chart {
+    filter: none;
+    color: var(--ink);
+}
+.run-dashboard .rd-chart text {
+    fill: var(--ink);
+    font-weight: 500;
+    font-family: var(--text);
+}
+.run-dashboard .rd-chart .rd-grid-line {
+    stroke: var(--muted);
+    stroke-opacity: .35;
+}
