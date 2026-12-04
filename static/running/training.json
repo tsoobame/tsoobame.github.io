@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "issued": "2026-12-02",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "goal": "Early 2028",
   "weeks": [
     {
@@ -131,6 +131,14 @@
       "routine": "A",
       "durationMinutes": 10,
       "effort": 3
+    },
+    {
+      "date": "2026-12-04",
+      "week": 1,
+      "type": "strength",
+      "routine": "B",
+      "durationMinutes": null,
+      "effort": null
     }
   ],
   "next": {
