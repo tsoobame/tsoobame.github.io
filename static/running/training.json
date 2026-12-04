@@ -137,8 +137,8 @@
       "week": 1,
       "type": "strength",
       "routine": "B",
-      "durationMinutes": null,
-      "effort": null
+      "durationMinutes": 10,
+      "effort": 3
     }
   ],
   "next": {
