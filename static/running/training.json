@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "issued": "2026-12-02",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "goal": "Early 2028",
   "weeks": [
     {
@@ -169,8 +169,9 @@
       "week": 2,
       "type": "strength",
       "routine": "A",
-      "durationMinutes": null,
-      "effort": null
+      "durationMinutes": 10,
+      "effort": null,
+      "effortLabel": "Easy"
     },
     {
       "date": "2026-12-10",
@@ -183,6 +184,15 @@
       "cooldownSeconds": 673,
       "totalSeconds": 2361,
       "totalDistanceKm": 4.37222
+    },
+    {
+      "date": "2026-12-11",
+      "week": 2,
+      "type": "strength",
+      "routine": "B",
+      "durationMinutes": 10,
+      "effort": null,
+      "effortLabel": "Easy"
     }
   ],
   "next": {
@@ -295,5 +305,5 @@
     1
   ],
   "revisedForecasts": [],
-  "updatedAt": "2026-12-10T19:43:00Z"
+  "updatedAt": "2026-12-11T15:00:00Z"
 }
