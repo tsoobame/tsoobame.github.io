@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "issued": "2026-12-02",
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "goal": "Early 2028",
   "weeks": [
     {
@@ -193,12 +193,24 @@
       "durationMinutes": 10,
       "effort": null,
       "effortLabel": "Easy"
+    },
+    {
+      "date": "2026-12-13",
+      "week": 2,
+      "type": "run",
+      "runningSeconds": 1200,
+      "distanceKm": 2.51235,
+      "pace": "7:58/km",
+      "warmupSeconds": 622,
+      "cooldownSeconds": 674,
+      "totalSeconds": 2496,
+      "totalDistanceKm": 4.50719
     }
   ],
   "next": {
-    "date": "2026-12-13",
-    "week": 2,
-    "session": 3,
+    "date": "2026-12-15",
+    "week": 3,
+    "session": 1,
     "segments": [
       {
         "type": "Walk",
@@ -206,14 +218,14 @@
       },
       {
         "type": "Continuous jog",
-        "minutes": 15
+        "minutes": 16
       },
       {
         "type": "Walk",
         "minutes": 10
       }
     ],
-    "effort": "3–4/10",
+    "effort": "3–4/10; 20 min ceiling only if especially well recovered",
     "pace": "None",
     "terrain": "Gentle grades; slow down uphill"
   },
@@ -302,8 +314,9 @@
   ],
   "forecastReviews": [],
   "closedWeeks": [
-    1
+    1,
+    2
   ],
   "revisedForecasts": [],
-  "updatedAt": "2026-12-11T15:00:00Z"
+  "updatedAt": "2026-12-13T18:11:00Z"
 }
