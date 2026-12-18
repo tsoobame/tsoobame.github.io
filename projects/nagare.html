@@ -1,0 +1,138 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>Nagare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/static/styles.css" rel="stylesheet" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id="
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag("js", new Date())
+      gtag("config", "", { page_path: window.location.pathname })
+    </script>
+  </head>
+  <body>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          Nagare
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          
+          <a href="/blog" data-section="blog">blog</a>
+          
+          <a href="/projects" data-section="projects" class="active" aria-current="page">projects</a>
+          
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      
+      
+
+
+
+<article class="post-content">
+  <h1 id="nagare">Nagare</h1>
+<p>Nagare is a small text language for architecture diagrams and charts, and the Go engine that renders it to SVG. Diagrams live in version control next to the code they describe, change in the same commit, and get reviewed like code.</p>
+<svg viewBox="0 0 760.000000 200.000000" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(10.000000,20.000000)"><g class="nagare-window nagare-terminal" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="378.5" height="148.5" rx="10" fill="#eef0f3" stroke="#cfd4dc" stroke-width="1.5"/><rect x="4.8" y="24" width="370.4" height="121.2" rx="7" fill="#1f2430" stroke="#cfd4dc" stroke-width="1"/><circle cx="10.08" cy="12" r="3.36" fill="#ff5f57"/><circle cx="20.5" cy="12" r="3.36" fill="#febc2e"/><circle cx="30.91" cy="12" r="3.36" fill="#28c840"/><text x="190" y="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.64" fill="#667085" dominant-baseline="central" text-anchor="middle" font-weight="600">terminal</text><text x="17.8" y="43.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#14b8a6" dominant-baseline="central">~/project</text><text x="17.8" y="64.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#e6e9ef" dominant-baseline="central">$ nagare -input app.nagare -output app.svg</text></g></g>
+<g transform="translate(425.000000,70.000000)"><g class="nagare-card nagare-rectangle" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="138.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><text x="70" y="25" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" text-anchor="middle" font-weight="600">Nagare</text></g></g>
+<g transform="translate(600.000000,70.000000)"><g class="nagare-card nagare-rectangle" transform="translate(0, 0)"><rect x="0.75" y="0.75" width="148.5" height="48.5" rx="6" fill="#ffffff" stroke="#cfd4dc" stroke-width="1.5"/><text x="75" y="25" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1d2433" dominant-baseline="central" text-anchor="middle" font-weight="600">app.svg</text></g></g>
+
+<g class="connector">
+    <defs>
+        <marker id="arrowhead-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
+        </marker>
+    </defs>
+    <polyline
+        points="390.00,95.00 425.00,95.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-5)"
+    />
+</g>
+
+
+<g class="connector">
+    <defs>
+        <marker id="arrowhead-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475467"/>
+        </marker>
+    </defs>
+    <polyline
+        points="565.00,95.00 600.00,95.00"
+        stroke="#475467" stroke-width="2.00" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowhead-6)"
+    />
+</g>
+
+</svg><p>A diagram is a list of components (Browser, VM, Server, Database, MessageQueue, CDN, APIGateway, Terminal and more) with positions, nesting, and arrows between them. Every component comes from one visual system, with light and dark themes, and Nagare picks which sides to join from where the components sit. Actions such as a database read or write can be timed to animate the diagram in plain SVG, with no script.</p>
+<p>The same engine draws charts: line, dashed, bar and marker series, stacked bars, dates on the x axis and durations on the y axis.</p>
+<p>There are three ways to use it:</p>
+<ul>
+<li><strong>CLI</strong>: render a <code>.nagare</code> file to an <code>.svg</code>.</li>
+<li><strong>HTTP server</strong>: post diagram text to <code>/render</code>; the server also hosts a playground with a live preview.</li>
+<li><strong>Go library</strong>: <code>nagare.RenderToSVG(code)</code> inside your own tools.</li>
+</ul>
+<p>Nagare is a project of its own. <a href="/projects/gengo.html">Gengo</a>, the generator that builds this site, integrates it: any <code>nagare</code> code block in a post becomes an inline SVG at build time, so there is no exported image to keep in sync. The diagram above is one.</p>
+<p><a href="https://github.com/saasuke-labs/nagare">Nagare on GitHub</a></p>
+
+</article>
+
+
+<p class="tags post-tags">
+  
+  <a href="tags/golang.html">golang</a>
+  
+  <a href="tags/diagrams.html">diagrams</a>
+  
+  <a href="tags/oss.html">oss</a>
+  
+</p>
+
+
+<div class="comments">
+  
+  
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Nagare. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
