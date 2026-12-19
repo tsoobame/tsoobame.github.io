@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "issued": "2026-12-02",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "goal": "Early 2028",
   "weeks": [
     {
@@ -238,6 +238,14 @@
       "cooldownSeconds": 623,
       "totalSeconds": 2435,
       "totalDistanceKm": 4.54844
+    },
+    {
+      "date": "2026-12-19",
+      "week": 3,
+      "type": "strength",
+      "routine": "B",
+      "durationMinutes": null,
+      "effort": null
     }
   ],
   "next": {
@@ -351,5 +359,5 @@
     2
   ],
   "revisedForecasts": [],
-  "updatedAt": "2026-12-18T20:39:02.538Z"
+  "updatedAt": "2026-12-19T13:39:45.355Z"
 }
